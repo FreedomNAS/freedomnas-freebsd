@@ -71,12 +71,23 @@ version_of() {
 }
 
 # name -> "name": {origin, version}, from the repository for a FreeBSD
-# package and from the sibling checkout for a FreedomNAS one.
+# package, from the sibling checkout for a FreedomNAS one, and from this
+# repository's ports/ for a FreedomNAS port (freedomnas-nvmm), which is built
+# after these packages.
 dep_entry() {
+    port="$(cd "$REPO_DIR/ports" && ls -d */"$1" 2>/dev/null | head -n 1)"
     case "$1" in
     freedomnas-*)
-        origin="sysutils/$1"
-        version="$(version_of "$1")"
+        if [ -d "$SRC_ROOT/$1" ]; then
+            origin="sysutils/$1"
+            version="$(version_of "$1")"
+        elif [ -n "$port" ]; then
+            origin="$port"
+            version="$(sed -n 's/^DISTVERSION=[[:space:]]*//p' "$REPO_DIR/ports/$port/Makefile")"
+        else
+            echo "build-freedomnas-pkgs.sh: no checkout or port for $1" >&2
+            exit 1
+        fi
         ;;
     *)
         line="$(pkg rquery -U '%o %v' "$1" | head -n 1)"
