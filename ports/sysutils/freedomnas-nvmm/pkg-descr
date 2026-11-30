@@ -1,5 +1,6 @@
 NVMM, the NetBSD Virtual Machine Monitor, ported to FreeBSD: the nvmm.ko
-kernel module (Intel VT-x with EPT), libnvmm, nvmmctl(8) and the libnvmm
+kernel module (Intel VT-x with EPT and AMD-V with nested paging), libnvmm,
+nvmmctl(8) and the libnvmm
 tests. QEMU uses it with -accel nvmm. It replaces vmm.ko (bhyve): the two
 cannot be loaded together.
 
