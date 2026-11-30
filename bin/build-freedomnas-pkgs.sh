@@ -149,6 +149,10 @@ stage_proxy() {
     stage_module "$1" "$2" proxy
 }
 
+stage_vm() {
+    stage_module "$1" "$2" vm
+}
+
 stage_installer() {
     dest="$1$ROOT/installer"
     install -d "$dest/lib" "$1/usr/local/bin"
@@ -194,6 +198,11 @@ for name in $COMPONENTS; do
         pkgname=freedomnas-module-proxy
         comment="FreedomNAS reverse proxy: Caddy with HTTPS for every web app"
         deps="freedomnas-core freedomnas-webui caddy lego"
+        ;;
+    freedomnas-vm)
+        pkgname=freedomnas-module-vm
+        comment="FreedomNAS virtual machines: QEMU with NVMM on ZFS volumes"
+        deps="freedomnas-core freedomnas-webui qemu-nox11 freedomnas-nvmm"
         ;;
     *)
         echo "build-freedomnas-pkgs.sh: unknown component $name" >&2
