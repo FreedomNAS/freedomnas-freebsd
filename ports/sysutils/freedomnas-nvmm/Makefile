@@ -1,6 +1,6 @@
 PORTNAME=	freedomnas-nvmm
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.2.0
+DISTVERSION=	0.3.0
 CATEGORIES=	sysutils
 
 MAINTAINER=	dev@freedomnas.io

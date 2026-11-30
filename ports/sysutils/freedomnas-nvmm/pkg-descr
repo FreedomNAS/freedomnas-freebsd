@@ -3,4 +3,9 @@ kernel module (Intel VT-x with EPT and AMD-V with nested paging), libnvmm,
 nvmmctl(8) and the libnvmm tests. QEMU uses it with -accel nvmm. It replaces
 vmm.ko (bhyve): the two cannot be loaded together.
 
+PCI passthrough: devices listed in pptdevs in loader.conf are claimed by the
+ppt driver when nvmm.ko is loaded by the loader (nvmm_load="YES"); QEMU's
+nvmm-pci-passthru device gives one to a guest through the IOMMU (Intel VT-d,
+or AMD-Vi with hw.nvmm.amdvi.enable=1).
+
 /dev/nvmm belongs to the nvmm group, which this package creates with GID 402.

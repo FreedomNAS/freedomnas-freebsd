@@ -1,0 +1,13 @@
+Build the NVMM PCI passthrough device (nvmm-pt.c, copied from
+freebsd-nvmm's qemu/ by post-patch).
+
+--- target/i386/nvmm/meson.build.orig
++++ target/i386/nvmm/meson.build
+@@ -2,6 +2,7 @@
+   files(
+   'nvmm-all.c',
+   'nvmm-accel-ops.c',
++  'nvmm-pt.c',
+   )
+ )
+ 
