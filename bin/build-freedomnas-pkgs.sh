@@ -137,13 +137,15 @@ stage_docs() {
 
 stage_webui() {
     dest="$1$ROOT/webui"
-    install -d "$dest/bin"
-    ( cd "$2" && cp -R api frontend websocket "$dest/" )
+    install -d "$dest/bin" "$1/usr/local/bin"
+    ( cd "$2" && cp -R api cli frontend websocket "$dest/" )
     echo "$label" > "$dest/VERSION"
     # Shared verbatim with the image builder, so they stay in
     # freedomnas-profiles/assets rather than being copied here.
     ln -s ../../profiles/assets/firstboot.sh "$dest/bin/firstboot.sh"
     ln -s ../../profiles/assets/supervisor.sh "$dest/bin/supervisor.sh"
+    install -m 755 "$2/bin/fnas-cli" "$dest/bin/fnas-cli"
+    ln -s "$ROOT/webui/bin/fnas-cli" "$1/usr/local/bin/fnas-cli"
 }
 
 stage_module() {
