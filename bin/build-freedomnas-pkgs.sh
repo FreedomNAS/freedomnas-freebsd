@@ -115,6 +115,8 @@ stage_profiles() {
     dest="$1$ROOT/profiles"
     install -d "$dest"
     ( cd "$2" && cp -R os init installer storage network shares users packages assets "$dest/" )
+    install -d "$1/usr/local/etc/rc.d"
+    ln -s "$ROOT/profiles/assets/freedomnas_netports" "$1/usr/local/etc/rc.d/freedomnas_netports"
 }
 
 stage_core() {
