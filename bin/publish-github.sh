@@ -20,7 +20,7 @@ TAG="pkg-$MAJOR-$GROUP"
 BASE="https://github.com/$GH_REPO/releases/download/$TAG"
 export GH_REPO
 
-: "${GH_TOKEN:?set GH_TOKEN to a token that can write this repository's releases}"
+: "${GH_TOKEN:?set GH_TOKEN to a token that can write the releases of this repository}"
 [ -f "$DIR/meta.conf" ] || { echo "publish-github.sh: no catalogue in $DIR" >&2; exit 1; }
 command -v gh >/dev/null || { echo "publish-github.sh: gh not found" >&2; exit 1; }
 
