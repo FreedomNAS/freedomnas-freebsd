@@ -1,6 +1,6 @@
 PORTNAME=	qemu
 DISTVERSION=	11.1.2
-PORTREVISION=	5
+PORTREVISION=	6
 CATEGORIES=	emulators
 MASTER_SITES=	https://download.qemu.org/
 DIST_SUBDIR=	qemu/${PORTVERSION}
@@ -32,8 +32,8 @@ LIB_DEPENDS+=	libfdt.so:sysutils/dtc \
 .if ${FLAVOR:U} == nox11 || ${FLAVOR:U} == default
 LIB_DEPENDS+=	libnvmm.so:sysutils/freedomnas-nvmm
 # Passthrough and task switches need the matching libnvmm.
-BUILD_DEPENDS+=	freedomnas-nvmm>=0.4.0:sysutils/freedomnas-nvmm
-RUN_DEPENDS+=	freedomnas-nvmm>=0.4.0:sysutils/freedomnas-nvmm
+BUILD_DEPENDS+=	freedomnas-nvmm>=0.5.0:sysutils/freedomnas-nvmm
+RUN_DEPENDS+=	freedomnas-nvmm>=0.5.0:sysutils/freedomnas-nvmm
 CONFIGURE_ARGS+=	--enable-nvmm --enable-pixman --enable-vnc
 .endif
 .if (${FLAVOR:U} != nox11 && ${FLAVOR:U} != tools && ${FLAVOR:U} != guestagent)
